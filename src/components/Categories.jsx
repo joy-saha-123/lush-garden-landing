@@ -1,57 +1,72 @@
+import { useState } from 'react';
 
 const categoriesData = [
   {
     id: 1,
     title: 'Indoor Plants',
-    desc: 'Bring the beauty of nature to your indoor spaces with our wide range of indoor plants.',
+    desc: 'Bring the beauty of nature to your indoor spaces with our wide range of air-purifying indoor plants.',
     icon: '🪴',
-    active: false,
   },
   {
     id: 2,
     title: 'Outdoor Plants',
-    desc: 'Bring a touch of greenery to your living spaces with our selection of outdoor plants that are perfect for your garden.',
-    icon: '🪴',
-    active: true,
+    desc: 'Add a touch of greenery to your balcony or garden with our durable, sun-loving outdoor plants.',
+    icon: '🌿',
   },
   {
     id: 3,
-    title: 'Plants Pots',
-    desc: 'Add a touch of style to your indoor or outdoor space with our wide range of plant pots and containers.',
+    title: 'Plant Pots',
+    desc: 'Style your indoor or outdoor space with our handcrafted ceramic pots and modern containers.',
     icon: '🏺',
-    active: false,
   },
 ];
 
 const Categories = () => {
+  const [activeId, setActiveId] = useState(2);
+
   return (
-    <section className="py-16 px-8 max-w-6xl mx-auto">
+    <section className="py-16 px-6 max-w-6xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
-        <h2 className="text-3xl font-bold text-gray-800 leading-snug">
-          We Help Choose The Most <br /> Suitable Plants For You
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-snug">
+          We Help Choose The Most <br className="hidden md:block" /> Suitable Plants For You
         </h2>
-        <p className="text-gray-500 text-sm leading-relaxed">
-          Our selection includes a wide variety of flowers, from classic roses to exotic orchids, as well as a variety of lush indoor and outdoor plants. We also offer unique floral arrangements that are perfect for any occasion. With our plants, adding a touch of elegance to your home or sending a thoughtful gift.
+        <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+          Our selection includes a wide variety of flowers, from classic roses to exotic orchids, as well as lush indoor and outdoor plants. Perfect for adding elegance to your home or sending a thoughtful gift.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {categoriesData.map((cat) => (
-          <div
-            key={cat.id}
-            className={`p-8 rounded-2xl border transition-all ${
-              cat.active
-                ? 'bg-emerald-800 text-white shadow-xl scale-105 border-transparent'
-                : 'bg-white text-gray-700 border-gray-200 hover:shadow-md'
-            }`}
-          >
-            <div className="text-3xl mb-4">{cat.icon}</div>
-            <h3 className="text-xl font-bold mb-3">{cat.title}</h3>
-            <p className={`text-xs leading-relaxed ${cat.active ? 'text-emerald-100' : 'text-gray-500'}`}>
-              {cat.desc}
-            </p>
-          </div>
-        ))}
+        {categoriesData.map((cat) => {
+          const isActive = activeId === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setActiveId(cat.id)}
+              className={`text-left p-8 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                isActive
+                  ? 'bg-emerald-800 text-white shadow-xl md:scale-105 border-transparent'
+                  : 'bg-white text-gray-800 border-gray-200 hover:border-emerald-300 hover:shadow-md'
+              }`}
+            >
+              <div
+                className={`w-14 h-14 rounded-xl flex items-center justify-center text-3xl mb-5 ${
+                  isActive ? 'bg-emerald-700/80' : 'bg-emerald-50'
+                }`}
+              >
+                {cat.icon}
+              </div>
+              <h3 className="text-xl font-bold mb-3">{cat.title}</h3>
+              <p
+                className={`text-sm leading-relaxed ${
+                  isActive ? 'text-emerald-100' : 'text-gray-500'
+                }`}
+              >
+                {cat.desc}
+              </p>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
